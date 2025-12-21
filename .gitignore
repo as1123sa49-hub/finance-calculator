@@ -1,0 +1,25 @@
+# 作業系統相關 / OS-related
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 編輯器 / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 日誌 / Logs
+*.log
+npm-debug.log*
+
+# 臨時檔案 / Temporary files
+*.tmp
+*.temp
+temp_*
+
+# 個人資料（如果有敏感資訊） / Personal data (if contains sensitive info)
+# 注意：example.csv 是範例檔，可以保留
+# Note: example.csv is a sample file, can be kept
+
