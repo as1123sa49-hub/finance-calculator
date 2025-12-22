@@ -1,0 +1,3 @@
+Symbol,Quantity,Price,Action,Description,TradeDate,SettledDate,Interest,Amount,Commission,Fee,CUSIP,RecordType
+AAPL,10.00,150.0000,BUY,APPLE INC,2023-01-15,2023-01-18,0.00,,0.00,0.00,037833100,Trade
+
