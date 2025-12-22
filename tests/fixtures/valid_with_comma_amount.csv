@@ -1,0 +1,4 @@
+Symbol,Quantity,Price,Action,Description,TradeDate,SettledDate,Interest,Amount,Commission,Fee,CUSIP,RecordType
+SPY,5.00,400.0000,BUY,SPDR S&P 500 ETF,2023-02-20,2023-02-22,0.00,2,000.00,0.00,0.00,78462F103,Trade
+MSFT,3.00,350.0000,BUY,MICROSOFT CORP,2023-03-15,2023-03-17,0.00,1,050.50,0.00,0.00,594918104,Trade
+

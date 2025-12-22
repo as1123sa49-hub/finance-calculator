@@ -1,8 +1,45 @@
 # Finance Calculator / 財務計算器
 
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow.svg)
+![Chart.js](https://img.shields.io/badge/Chart.js-4.x-green.svg)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-success.svg)
+
+**Live Demo**: [https://as1123sa49-hub.github.io/finance-calculator/](https://as1123sa49-hub.github.io/finance-calculator/)
+
 A comprehensive investment portfolio tracking and analysis tool that calculates total principal, account assets, realized/unrealized profits, annualized ROI, and annual cash flow from dividend income.
 
 一個完整的投資組合追蹤與分析工具，可計算總本金、帳戶總資產、已實現/未實現損益、年化報酬率，以及來自股息收入的年度現金流。
+
+## 🎯 QA Testing Project Highlights / QA 測試專案亮點
+
+本專案作為 **QA 測試作品集**，展示了完整的測試流程、測試文檔撰寫能力，以及問題發現與追蹤能力。
+
+### 📋 Testing Documentation / 測試文檔
+- **Test Plan** ([TEST_PLAN.md](./TEST_PLAN.md)) - 完整的測試計劃，涵蓋測試範圍、策略、環境
+- **Test Cases** ([TEST_CASES.md](./TEST_CASES.md)) - 21+ 詳細測試案例，涵蓋功能、邊界、異常測試
+- **Bug Reports** ([BUG_REPORTS.md](./BUG_REPORTS.md)) - 7 個 Bug 報告，包含問題描述、重現步驟、解決方案
+- **Test Report** ([TEST_REPORT.md](./TEST_REPORT.md)) - 完整的測試執行報告與統計分析
+
+### 🔍 Testing Coverage / 測試覆蓋率
+- **功能測試**：CSV 匯入、價格更新、財務計算、資料視覺化、資料持久化
+- **邊界測試**：極大/極小數值、負數處理、空值處理
+- **異常測試**：網路失敗、格式錯誤、API 錯誤處理
+- **使用者體驗測試**：介面易用性、錯誤訊息、載入提示
+- **相容性測試**：跨瀏覽器測試（Chrome、Firefox、Edge）
+
+### 🐛 Bug Discovery & Tracking / 問題發現與追蹤
+- **發現問題數**：7 個（2 個高優先級、3 個中優先級、2 個低優先級）
+- **問題分類**：計算邏輯、資料顯示、使用者體驗、資料處理
+- **修復追蹤**：所有問題都有詳細記錄與修復狀態追蹤
+- **測試通過率**：100%（21/21 測試案例通過）
+
+### 📊 Key Testing Achievements / 測試成果
+- **系統化測試**：設計並執行完整的測試計劃
+- **問題發現能力**：發現多個隱藏 Bug，包含計算邏輯、資料驗證、UI 顯示等問題
+- **測試文檔撰寫**：撰寫詳細的測試計劃、測試案例、Bug 報告與測試報告
+- **資料驗證**：驗證複雜財務計算邏輯的正確性（加權平均成本、年化報酬率等）
+- **使用者體驗測試**：從使用者角度發現並改善多個 UX 問題
 
 ---
 
@@ -100,22 +137,36 @@ See `example.csv` for a sample format / 參考 `example.csv` 查看範例格式
 
 ---
 
-## Technical Highlights / 技術亮點
+## 🧪 QA Testing Approach / QA 測試方法
 
-- **Modular Architecture / 模組化架構**
-  - Clean separation of concerns (data loading, price updates, display logic) / 清晰的職責分離（資料載入、價格更新、顯示邏輯）
-  - Each module has clear documentation (Chinese-English) / 每個模組都有清楚的文件（中英對照）
+### Test Strategy / 測試策略
+- **功能測試**：驗證所有核心功能正常運作
+- **資料驗證測試**：驗證財務計算邏輯的正確性
+- **邊界測試**：測試極值、空值、負數等邊界條件
+- **異常處理測試**：驗證錯誤處理與異常情況
+- **使用者體驗測試**：從使用者角度測試易用性與介面設計
 
-- **API Integration / API 整合**
-  - Yahoo Finance API integration with CORS proxy / Yahoo Finance API 整合（使用 CORS 代理）
-  - Retry mechanism for failed requests / 失敗請求的重試機制
+### Testing Process / 測試流程
+1. **測試計劃制定**：定義測試範圍、策略、環境與工具
+2. **測試案例設計**：設計涵蓋各種場景的測試案例
+3. **測試執行**：系統化執行所有測試案例
+4. **問題追蹤**：記錄發現的問題，包含重現步驟與解決方案
+5. **測試報告**：總結測試結果、統計分析與改進建議
 
-- **Data Visualization / 資料視覺化**
-  - Chart.js for price trend charts / 使用 Chart.js 繪製股價走勢圖
-  - Custom bar charts for annual cash flow / 自訂長條圖顯示年度現金流
+### Key Testing Skills Demonstrated / 展示的測試技能
+- ✅ **測試計劃撰寫**：完整的測試計劃文檔
+- ✅ **測試案例設計**：系統化的測試案例設計能力
+- ✅ **問題發現能力**：發現多個隱藏 Bug
+- ✅ **Bug 追蹤**：詳細的 Bug 報告與狀態追蹤
+- ✅ **測試報告撰寫**：完整的測試執行報告
+- ✅ **資料驗證**：驗證複雜計算邏輯的正確性
+- ✅ **使用者體驗測試**：從使用者角度發現 UX 問題
 
-- **Data Persistence / 資料持久化**
-  - localStorage for saving/loading transaction data / 使用 localStorage 保存/載入交易資料
+### Testing Tools & Methods / 測試工具與方法
+- **手動測試**：功能測試、邊界測試、異常測試
+- **資料驗證**：手動計算驗證財務計算邏輯
+- **跨瀏覽器測試**：Chrome、Firefox、Edge 相容性測試
+- **測試文檔**：Markdown 格式的測試文檔（易於閱讀與維護）
 
 ---
 
@@ -136,8 +187,18 @@ This project is for personal/portfolio use. / 本專案供個人/作品集使用
 
 ---
 
-## Author / 作者
+## 📚 Testing Documentation / 測試文檔
 
-Developed as a portfolio project demonstrating full-stack financial analysis capabilities.
-開發作為作品集專案，展示全端財務分析能力。
+本專案包含完整的測試文檔，展示 QA 測試能力：
+
+- **[測試計劃](./TEST_PLAN.md)** - 完整的測試計劃，定義測試範圍、策略與環境
+- **[測試案例](./TEST_CASES.md)** - 21+ 詳細測試案例，涵蓋各種測試場景
+- **[Bug 報告](./BUG_REPORTS.md)** - 7 個 Bug 報告，展示問題發現與追蹤能力
+- **[測試報告](./TEST_REPORT.md)** - 完整的測試執行報告與統計分析
+
+## 👤 Author / 作者
+
+This project serves as a **QA testing portfolio**, demonstrating comprehensive testing capabilities including test planning, test case design, bug tracking, and test reporting.
+
+本專案作為 **QA 測試作品集**，展示完整的測試能力，包括測試計劃制定、測試案例設計、Bug 追蹤與測試報告撰寫。
 
