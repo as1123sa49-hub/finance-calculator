@@ -1351,21 +1351,27 @@
                 const stock = stockHoldings[code];
 
                 // 判斷是否為股息再投資
-                // 條件1：明確標記為股息再投資（REIN、再投資等）
+                // 條件1：明確標記為股息再投資（REIN、再投資等）- 使用不區分大小寫匹配
                 // 條件2：買進交易但價格為0（股息再投資通常價格為0）
                 // 條件3：Other 類型交易但價格為0且數量>0（股息再投資可能標記為Other）
-                const isDividendReinvestByDesc = ((transactionType === '其他' || transactionType === 'Other') && quantity > 0 && amount < 0 && 
-                                                  (description.includes('REIN') || description.includes('再投資')));
-                const isDividendReinvestByPrice = (transactionType === '買進' || transactionType === 'BUY' || transactionType === 'Buy' || transactionType === 'buy') && 
-                                                  quantity > 0 && (price === 0 || Math.abs(price) < 0.01);
+                const descUpperForReinvest = (description || '').toUpperCase();
+                const transactionTypeUpper = (transactionType || '').toUpperCase();
+                // 判斷是否為 Other 類型（支援中文「其他」和英文「Other/OTHER」）
+                const isOtherType = transactionType === '其他' || transactionTypeUpper === 'OTHER';
+                // 判斷是否為 Buy 類型（支援中文「買進」和英文「Buy/BUY」）
+                const isBuyType = transactionType === '買進' || transactionTypeUpper === 'BUY';
+                
+                const isDividendReinvestByDesc = (isOtherType && quantity > 0 && amount < 0 && 
+                                                  (descUpperForReinvest.includes('REIN') || descUpperForReinvest.includes('再投資')));
+                const isDividendReinvestByPrice = (isBuyType && quantity > 0 && (price === 0 || Math.abs(price) < 0.01));
                 // 新增：Other 類型但價格為0的交易，通常是股息再投資（如 NGG 的 STK ELECTION）
-                const isDividendReinvestByOtherPrice = ((transactionType === '其他' || transactionType === 'Other') && quantity > 0 && amount < 0 && 
+                const isDividendReinvestByOtherPrice = (isOtherType && quantity > 0 && amount < 0 && 
                                                        (price === 0 || Math.abs(price) < 0.01));
                 const isDividendReinvest = isDividendReinvestByDesc || isDividendReinvestByPrice || isDividendReinvestByOtherPrice;
                 
                 // 調試信息：當價格為0時，記錄識別結果
                 if (code && quantity > 0 && (price === 0 || Math.abs(price) < 0.01)) {
-                    console.log(`[股息再投資識別] ${code} | 交易類型: ${transactionType} | 價格: ${price} | 數量: ${quantity} | 金額: ${amount} | 識別為股息再投資: ${isDividendReinvest}`);
+                    console.log(`[股息再投資識別] ${code} | 交易類型: ${transactionType} | 價格: ${price} | 數量: ${quantity} | 金額: ${amount} | 描述包含REIN: ${descUpperForReinvest.includes('REIN')} | 描述包含再投資: ${descUpperForReinvest.includes('再投資')} | isDividendReinvestByDesc: ${isDividendReinvestByDesc} | isDividendReinvestByOtherPrice: ${isDividendReinvestByOtherPrice} | 識別為股息再投資: ${isDividendReinvest}`);
                 }
                 
                 // 檢查是否為 XFER 轉帳（不應該被當作買入）

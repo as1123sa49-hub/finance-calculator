@@ -113,7 +113,12 @@ def page(server):
         
         yield page
         
-        # 測試結束後關閉瀏覽器
+        # 測試結束後等待 60 秒讓用戶檢查頁面，然後關閉瀏覽器
+        print("\n" + "="*60)
+        print("測試完成！瀏覽器將在 60 秒後自動關閉")
+        print("你可以在這段時間內檢查頁面內容")
+        print("="*60 + "\n")
+        time.sleep(60)
         browser.close()
 
 
@@ -162,3 +167,24 @@ def fixtures_dir():
     """
     return os.path.join(os.path.dirname(__file__), "fixtures")
 
+
+@pytest.fixture(scope="session")
+def example_csv_path():
+    """
+    example.csv 檔案路徑
+    Path to example.csv file
+    """
+    finance_calculator_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    csv_path = os.path.join(finance_calculator_dir, "example.csv")
+    return csv_path
+
+
+@pytest.fixture(scope="session")
+def expected_results_md_path():
+    """
+    EXPECTED_RESULTS.md 檔案路徑
+    Path to EXPECTED_RESULTS.md file
+    """
+    finance_calculator_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    md_path = os.path.join(finance_calculator_dir, "EXPECTED_RESULTS.md")
+    return md_path
